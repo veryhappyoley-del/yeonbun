@@ -64,18 +64,6 @@
                   'desc' => '재회 가능성과 다시 만나는 전략.',
                   'href' => route('calculator.index', ['tab' => 'reunion']), 'price' => '무료로 시작',
               ],
-              [
-                  'badge' => '코', 'title' => '연애 코치',
-                  'desc' => '내 사주 맥락을 아는 AI 코치와 연애 상담.',
-                  'href' => route('calculator.index', ['tab' => 'chat']), 'price' => '코인으로 상담',
-              ],
-              [
-                  // (2026-08-31 신설) 구독형 상품이라 다른 항목들과 달리 결제/생성이 계산기
-                  // 흐름(saju.blade.php)이 아니라 별도 SubscriptionController(/fortune)로 간다.
-                  'badge' => '운', 'title' => '오늘의 운세',
-                  'desc' => '매일 새벽, 그날의 사주 흐름을 이메일로.',
-                  'href' => route('fortune.index'), 'price' => $fortunePrice,
-              ],
           ],
       ],
       // (2026-09-13 수정) "평생 · 연간" 카테고리는 아직 항목이 없어서 탭 자체를 노출하지

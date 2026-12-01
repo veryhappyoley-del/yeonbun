@@ -1,0 +1,10 @@
+import { FileBlob, SpreadsheetFile } from "@oai/artifact-tool";
+const path = "C:/Users/pc/Herd/yeonbun/outputs/ledger-draft/가게부_잔액관리.xlsx";
+const wb = await SpreadsheetFile.importXlsx(await FileBlob.load(path));
+const input = wb.worksheets.getItem("내역입력");
+input.getRange("A6:H7").values = [[new Date("2026-10-15T00:00:00"),"검증용 지출","지출",10000,null,null,null,null],[new Date("2026-10-15T00:00:00"),"검증용 수입","수입",null,3000,null,null,null]];
+wb.recalculate();
+const x = await wb.inspect({kind:"table",range:"요약!A5:E9",include:"values,formulas",tableMaxRows:6,tableMaxCols:5});
+console.log(x.ndjson);
+const e = await wb.inspect({kind:"match",searchTerm:"#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",options:{useRegex:true,maxResults:100},summary:"formula errors"});
+console.log(e.ndjson);
