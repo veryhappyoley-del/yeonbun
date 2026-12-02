@@ -33,7 +33,7 @@
     <img src="{{ asset('images/logo/yeonrok-logo-light.png') }}" alt="연록" class="site-header-logo-img">
   </a>
   @auth
-    <a class="site-header-coin" id="topbar-credits" href="{{ route('billing.index') }}">코인 {{ auth()->user()->credits }}개</a>
+  
   @else
     <a class="site-header-login" href="{{ route('my.index') }}">로그인</a>
   @endauth

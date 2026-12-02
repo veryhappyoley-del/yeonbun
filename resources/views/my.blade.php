@@ -32,13 +32,7 @@
   @endauth
 
   @auth
-    <div class="card">
-      <h2>코인</h2>
-      <div class="my-coin-row">
-        <div class="my-coin-count">{{ auth()->user()->credits }}<span>개</span></div>
-        <a class="btn" href="{{ route('billing.index') }}">충전하기</a>
-      </div>
-    </div>
+
 
     <div class="card">
       <h2>리포트</h2>
